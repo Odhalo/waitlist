@@ -499,6 +499,9 @@ async function finish(){
       throw new Error(result.message || result.error || "We couldn't submit your details. Please try again.");
     }
 
+    // Tell Meta a sign-up happened (only for new, successful registrations)
+    try{ if(typeof fbq==="function") fbq("track","Lead",{content_name:"Airform Mule waitlist"}); }catch(e){}
+
     stepNumber.textContent=questions.length.toString().padStart(2,"0")+" / "+questions.length.toString().padStart(2,"0");
     progress.style.width="100%";
 
